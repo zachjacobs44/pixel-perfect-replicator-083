@@ -8,6 +8,6 @@ import { z } from "zod";
 export const checkPracticesPassword = createServerFn({ method: "POST" })
   .inputValidator((data) => z.object({ password: z.string().min(1) }).parse(data))
   .handler(async ({ data }) => {
-    const expected = process.env["PRACTICES_PASSWORD"] ?? "founding2026";
+    const expected = process.env["PRACTICES_PASSWORD"] ?? "jurnipartner";
     return { ok: data.password.trim() === expected };
   });
