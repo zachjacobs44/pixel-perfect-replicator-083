@@ -24,7 +24,7 @@ export const Route = createFileRoute("/privacy")({
   component: Privacy,
 });
 
-const LAST_UPDATED = "November 2, 2026";
+const LAST_UPDATED = "December 27, 2026";
 
 /* Policy text, verbatim from counsel. Each section is a heading plus paragraphs ("p"), sub-headed paragraphs ("lead" + "p"), or bullet lists ("ul"). */
 
@@ -48,6 +48,9 @@ const SECTIONS: Section[] = [
           "Content you send: text messages, photos (for example, of meals, menus, or progress photos), links, and documents.",
           "Voice: transcripts of your calls with the assistant. Calls are not recorded; what you say is converted to text as you speak so the assistant can respond.",
           "Your provider: the name of the practice or provider that referred you, if you tell us.",
+          "Your calendar: if you turn on calendar sharing in the Jurni iPhone app, the title, start time and end time of the events on your iPhone calendar from the past seven days and the next two days (see Section 4).",
+          "Grocery list check-offs: if you put Jurni’s grocery lists in Apple Reminders, which of those items you check off (see Section 4).",
+          "Zip code: if you tell the assistant your zip code, we use it to look up your local weather forecast. The weather service receives only the location of your zip code, never your name or phone number.",
           "Payment information: handled by our payment processor. We receive your subscription status and the last four digits of your card, never your full card number.",
           "Support messages: anything you send to contact@jurniglp.com.",
         ],
@@ -55,9 +58,9 @@ const SECTIONS: Section[] = [
       { lead: "Information we create.", p: "The assistant’s notes, summaries, plans, and the personal web page it builds from your conversations." },
       {
         lead: "Information collected automatically.",
-        p: "When you use the website or your personal page: IP address, device and browser type, pages viewed, time spent, and referring link. We use cookies and similar technologies for this (see Section 8). Message delivery data from our telephony provider, such as whether a text was delivered.",
+        p: "When you use the website or your personal page: IP address, device and browser type, pages viewed, time spent, and referring link. We use cookies and similar technologies for this (see Section 8). Message delivery data from our telephony provider, such as whether a text was delivered. If you use the Jurni iPhone app, it tells us your phone’s time zone setting (for example, “America/Chicago”) so reminders and check-ins arrive at the right local time. This is a setting, not your location.",
       },
-      { p: "We do not collect precise geolocation, and we do not access your contacts, camera, or health apps unless you send us something or connect them yourself (see Section 4 for Apple Health)." },
+      { p: "We do not collect precise geolocation, and we do not access your contacts, camera, health apps, calendar, or reminders unless you send us something or connect them yourself (see Section 4)." },
     ],
   },
   {
@@ -68,9 +71,9 @@ const SECTIONS: Section[] = [
         ul: [
           "To provide the Service: respond to you, remember your history, build and update your plans and personal page, send reminders and check-ins, and personalize the assistant to you.",
           "To run your account: manage your trial, subscription, billing, and support.",
-          "To improve the Service: understand how people use the assistant, fix problems, train and evaluate our own systems (except data from Apple Health, which is never used for training), and develop new features. Where we can, we do this with de-identified or aggregated data.",
+          "To improve the Service: understand how people use the assistant, fix problems, train and evaluate our own systems (except data from Apple Health and your calendar, which is never used for training), and develop new features. Where we can, we do this with de-identified or aggregated data.",
           "For safety: detect misuse, protect users, and respond to situations that may involve risk to you or others.",
-          "For research: study whether the Service helps people, using de-identified or aggregated data. We only use identifiable data for research with your separate written consent. Apple Health data is never used for research.",
+          "For research: study whether the Service helps people, using de-identified or aggregated data. We only use identifiable data for research with your separate written consent. Apple Health and calendar data are never used for research.",
           "To communicate with you about the Service, and, if you have consented, to send promotional messages.",
           "To comply with law and enforce our Terms.",
         ],
@@ -100,10 +103,19 @@ const SECTIONS: Section[] = [
   },
   {
     n: "4",
-    h: "Apple Health",
+    h: "Apple Health, calendar and Reminders",
     blocks: [
       {
+        lead: "Apple Health.",
         p: "If you connect the Jurni iPhone app to Apple Health, we read only the kinds of data you choose to share, such as weight, sleep, steps, workouts, food and symptoms. The app only reads; it never writes to or changes anything in Apple Health. We use this data only to coach you and to test and improve how Jurni coaches. We send the readings Jurni needs to our AI providers so they can write its replies and run those tests, and for no other purpose. We never sell Apple Health data, never use it for advertising or marketing, never share it with data brokers, and never use it to train AI models, ours or anyone else’s. You can stop sharing at any time in the app or in the Health app.",
+      },
+      {
+        lead: "Calendar.",
+        p: "Calendar sharing is off until you turn it on in the Jurni iPhone app, and your iPhone asks your permission first. When it is on, the app sends us the title, start time and end time of your events from the past seven days and the next two days, so Jurni can plan walks, meals, workouts and sleep around your day. We never receive who is invited, event notes, or event locations. Each time the app sends your calendar, it replaces what it sent before, and we store event titles encrypted. Jurni can add events to your calendar, such as a walk or a check-in call, and tells you when it does. It adds them to the calendar you choose in the app (your iPhone’s default calendar unless you change it), and it can move or remove only the events it added. We send the events Jurni needs to our AI providers so they can write its replies, and for no other purpose. We never sell calendar data, never use it for advertising or marketing, never share it with data brokers, and never use it to train AI models. You can stop sharing at any time in the app, which deletes the calendar information we hold right away. You can also turn off calendar access in your iPhone’s Settings.",
+      },
+      {
+        lead: "Reminders.",
+        p: "If you turn on grocery lists in Reminders in the Jurni iPhone app, the app puts the grocery lists Jurni writes for you in a Reminders list called “Jurni groceries” and tells us which of those items you check off, so Jurni knows what you bought. It never reads or changes your other reminders. Turning it off stops new lists. The list already in Reminders stays on your phone for you to keep or delete.",
       },
     ],
   },
@@ -114,7 +126,7 @@ const SECTIONS: Section[] = [
       { p: "We do not sell your personal information, and we do not share it for targeted advertising. We share information only in these cases:" },
       {
         ul: [
-          "Service providers. Companies that help us run the Service and that process your information under contract and only on our instructions, including cloud hosting and databases, artificial intelligence model providers that generate the assistant’s responses, telephony providers that deliver texts and calls, our payment processor, analytics and monitoring tools, and customer support tools. We choose providers with strong security practices and require them to protect your information. Our AI model providers are contractually prohibited from using your conversations to train their models.",
+          "Service providers. Companies that help us run the Service and that process your information under contract and only on our instructions, including cloud hosting and databases, artificial intelligence model providers that generate the assistant’s responses, telephony providers that deliver texts and calls, a weather service that receives only the location of your zip code, our payment processor, analytics and monitoring tools, and customer support tools. We choose providers with strong security practices and require them to protect your information. Our AI model providers are contractually prohibited from using your conversations to train their models.",
           "Your provider, only when you choose. If you ask the assistant to prepare a progress summary and you send it to your provider, or you grant your provider access through a feature we offer, that is your choice and your action. We do not otherwise send your information to any practice or provider.",
           "Partner practice offers. If you tell us you are a patient of a partner practice, we may tell that practice that a patient has reached a milestone so it can send you an offer, only if you have agreed to receive those offers, and only with the minimum information needed. We do not share your health details with the practice for this purpose.",
           "Legal reasons. When required by law, subpoena, or court order; to protect the rights, safety, or property of Jurni GLP, our users, or others; or to respond to an emergency involving risk of serious harm.",
@@ -122,7 +134,7 @@ const SECTIONS: Section[] = [
           "With your consent. Any other sharing we ask you about and you agree to.",
         ],
       },
-      { p: "We may share de-identified or aggregated information, which cannot reasonably be used to identify you, for any purpose, including research and publication. This never includes Apple Health data." },
+      { p: "We may share de-identified or aggregated information, which cannot reasonably be used to identify you, for any purpose, including research and publication. This never includes Apple Health or calendar data." },
     ],
   },
   {
@@ -157,7 +169,7 @@ const SECTIONS: Section[] = [
     h: "How long we keep information",
     blocks: [
       {
-        p: "We keep your information for as long as you have an account, so the assistant can remember your history. Call transcripts are kept with your conversation history. If you delete your account in the app, we erase your data 7 days after you ask. Requests by text or email are completed within 30 days (see Section 10). After 24 months of inactivity, we delete or de-identify your personal information within 90 days, except where we need to keep it to comply with law, resolve disputes, enforce our agreements, or maintain security. Backups are purged on a rolling schedule. Information you asked us to send to your provider stays with your provider under their own policies.",
+        p: "We keep your information for as long as you have an account, so the assistant can remember your history. We keep only the most recent copy of your calendar that the iPhone app sent. Turning off calendar sharing deletes it right away, and deleting your account deletes it with everything else. Call transcripts are kept with your conversation history. If you delete your account in the app, we erase your data 7 days after you ask. Requests by text or email are completed within 30 days (see Section 10). After 24 months of inactivity, we delete or de-identify your personal information within 90 days, except where we need to keep it to comply with law, resolve disputes, enforce our agreements, or maintain security. Backups are purged on a rolling schedule. Information you asked us to send to your provider stays with your provider under their own policies.",
       },
     ],
   },
