@@ -32,9 +32,6 @@ const INTRO: string[] = [
   "Jurni Health, Inc., doing business as Jurni GLP (“Jurni GLP,” “we,” “us,” or “our”), provides behavioral support to adults taking GLP-1 medications through text messages, phone calls, and a personal web page. Because of what we do, we handle information about your health. This policy explains what we collect, how we use it, who we share it with, and the choices you have. It applies to jurniglp.com and to every way you interact with the Jurni GLP assistant (the “assistant”).",
 ];
 
-const SHORT_VERSION =
-  "We collect what you tell the assistant and what you send it, including health information. We use it to run and improve the Service. We do not sell it. We do not share it with advertisers. We do not send it to your provider unless you choose to. We use trusted vendors to run the Service, and they are bound to protect it.";
-
 const SECTIONS: Section[] = [
   {
     n: "1",
@@ -247,7 +244,6 @@ function Privacy() {
       title="Privacy Policy"
       lastUpdated={LAST_UPDATED}
       intro={INTRO}
-      summary={{ label: "The short version", text: SHORT_VERSION }}
       sections={SECTIONS}
     />
   );
