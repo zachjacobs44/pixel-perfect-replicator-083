@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
+import { APP_STORE_URL } from "@/lib/site";
+
 import { Wordmark } from "./Wordmark";
 
 export function Footer() {
@@ -20,6 +22,9 @@ export function Footer() {
           <Link to="/terms">Terms</Link>
           <Link to="/contact">Contact</Link>
           <Link to="/practices">For practices</Link>
+          <a href={APP_STORE_URL} target="_blank" rel="noreferrer">
+            iPhone app
+          </a>
           <a href="https://www.instagram.com/jurniglp/" target="_blank" rel="noreferrer">
             Instagram
           </a>

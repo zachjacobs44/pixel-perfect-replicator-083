@@ -3,6 +3,7 @@ import { QRCodeSVG } from "qrcode.react";
 
 import { cn } from "@/lib/utils";
 import { trackCta, type CtaSection } from "@/lib/analytics";
+import { APP_STORE_URL } from "@/lib/site";
 
 export const STAK_PHONE = "+13412227826";
 export const STAK_PHONE_DISPLAY = "(341) 222-7826";
@@ -41,7 +42,7 @@ export function TextStakButton({
   );
 }
 
-export function StakCTA({ section, className }: { section: CtaSection; className?: string }) {
+export function StakCTA({ section, className, showApp = false }: { section: CtaSection; className?: string; showApp?: boolean }) {
   return (
     <div className={cn("flex flex-col gap-7 min-[900px]:flex-row min-[900px]:items-start", className)}>
       <div className="max-w-[560px]">
@@ -58,6 +59,15 @@ export function StakCTA({ section, className }: { section: CtaSection; className
             Terms
           </Link>
         </p>
+        {showApp ? (
+          <p className="mt-5 border-t border-hairline pt-4 text-[16px] leading-[1.5]">
+            <span className="font-semibold">On iPhone?</span>{" "}
+            <a href={APP_STORE_URL} target="_blank" rel="noreferrer" className="font-semibold underline">
+              Download the free Jurni GLP app
+            </a>{" "}
+            to sync Apple Health, so your weight, steps and sleep reach Jurni GLP without you typing them. Optional.
+          </p>
+        ) : null}
       </div>
 
       <div className="hidden min-[900px]:block">
