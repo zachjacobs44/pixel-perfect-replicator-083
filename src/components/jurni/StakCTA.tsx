@@ -65,7 +65,7 @@ export function StakCTA({ section, className, showApp = false }: { section: CtaS
             <a href={APP_STORE_URL} target="_blank" rel="noreferrer" className="font-semibold underline">
               Download the free Jurni GLP app
             </a>{" "}
-            to sync your Apple Health data automatically. Optional.
+            to sync Apple Health, so your weight, steps and sleep reach Jurni GLP automatically.
           </p>
         ) : null}
       </div>
